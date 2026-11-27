@@ -12,6 +12,7 @@ vo-lines.json rows: {"id", "spoken", "expect"?, "voice"?, "style"?, "skip_asr"?}
   skip_asr true for short dialogue/coaching lines Whisper can't judge — then CHECK BY EAR
 
 Usage: python3 scripts/voice.py [--lang en|mr|hi|...] [--only id,id] [--takes 2] [--voice Charon] [--tempo 1.0] [--fresh]
+       [--lines src/x/vo-lines.json --out public/vo/x --manifest src/x/voiceover.json]   # several films in one project
 Needs GEMINI_API_KEY, ffmpeg, uv (for faster-whisper).
 """
 
@@ -119,9 +120,14 @@ def main() -> None:
     ap.add_argument("--tempo", type=float, default=1.0, help="atempo on the chosen take; ~1.07 tightens slow English narrators")
     ap.add_argument("--wpm", type=float, default=150, help="target pace for tie-breaks (Latin words/min)")
     ap.add_argument("--fresh", action="store_true")
+    ap.add_argument("--lines", default="src/vo-lines.json", help="lines file (relative to the project root); lets one project hold several films")
+    ap.add_argument("--out", default="public/vo", help="output folder for the chosen takes")
+    ap.add_argument("--manifest", default="src/voiceover.json", help="durations file the timeline reads")
     args = ap.parse_args()
 
-    lines = json.loads((ROOT / "src" / "vo-lines.json").read_text())
+    global OUT
+    OUT = ROOT / args.out
+    lines = json.loads((ROOT / args.lines).read_text())
     only = set(filter(None, args.only.split(",")))
     lines = [ln for ln in lines if not only or ln["id"] in only]
     if args.fresh:
@@ -145,7 +151,7 @@ def main() -> None:
     checked = [ln for ln in lines if not ln.get("skip_asr")]
     heard = transcribe([TAKES / f"{ln['id']}-{t}.wav" for ln in checked for t in range(args.takes)], args.lang) if checked else {}
 
-    manifest = ROOT / "src" / "voiceover.json"
+    manifest = ROOT / args.manifest
     durations = json.loads(manifest.read_text()) if manifest.exists() else {}
     threshold = 0.85 if args.lang == "en" else 0.75
     for ln in lines:

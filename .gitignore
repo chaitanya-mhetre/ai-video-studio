@@ -4,3 +4,7 @@ out/
 .cache/
 .placeholders
 __pycache__/
+tools/voiceclone/.venv/
+tools/voiceclone/out/
+tools/voiceclone/refs/
+tools/voiceclone/install.log
