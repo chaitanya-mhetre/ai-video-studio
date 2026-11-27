@@ -1,6 +1,6 @@
 ---
 name: ai-video-studio
-description: End-to-end AI film pipeline: script → Gemini TTS voiceover (any language, multi-voice dialogue) → Gemini image plates → Veo 3.1 B-roll → Remotion edit (timeline driven by measured VO, word-synced motion, real product captures, music ducking, SFX) → loudness master → frame-by-frame QA. Use whenever the user wants to make, extend or fix a product demo, hackathon submission video, cinematic documentary, explainer, launch film, YouTube video or Short with AI voice/visuals — including non-English (Marathi, Hindi, other Indic) narration, "make a video from this script", "add voiceover/music", "generate B-roll", or "the video looks cheap/out of sync".
+description: End-to-end AI film pipeline: script → Gemini TTS voiceover (any language, multi-voice dialogue) → Gemini image plates → Veo 3.1 B-roll → Remotion edit (timeline driven by measured VO, word-synced motion, real product captures, music ducking, SFX) → loudness master → frame-by-frame QA. Use whenever the user wants to make, extend or fix a product demo, hackathon submission video, cinematic documentary, explainer, launch film, YouTube video or Short with AI voice/visuals — including non-English (Marathi, Hindi, other Indic) narration, "make a video from this script", "make a cinematic trailer / logo reveal / launch film", "add voiceover/music", "generate B-roll", or "the video looks cheap/out of sync".
 ---
 
 # AI Video Studio
@@ -71,6 +71,9 @@ anything unverified (e.g. "not watched end-to-end", "dialogue takes picked by ea
 
 - *"Just a 60 s promo for my app"* → steps 1–4, 8–12; skip Veo; one music bed; zoom-fade transitions.
   For promo shot craft (camera moves, cursor, fly-ins) also use the **remotion-promo** skill if installed.
+- *"Trailer / launch film / demo-day opener / logo reveal"* → full pipeline; read `references/trailer.md`
+  (story shape, title slams, riser→silence→hit, the product-universe brand reveal, 3D or 2.5D in Remotion).
+  The reveal + montage are the film's one expressive hero moment; the rest stays calm.
 - *"Vertical Short"* → 1080×1920, word-group captions, safe zones; read `references/shorts.md`.
 - *"Translate this film"* → new `vo-lines.json` set, `voice.py --lang xx`, same scenes; swap on-screen strings and
   font; re-check every `cue()` fragment (they're in the spoken language).
